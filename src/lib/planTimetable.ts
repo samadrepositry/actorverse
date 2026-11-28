@@ -17,6 +17,11 @@ import type { Department, Exercise, Level } from "@/data/exercises";
 import { PLANS } from "@/data/plans";
 import type { TrainingPlan } from "@/data/plans";
 import type { EnrollmentRow } from "@/lib/plans";
+import { FOUNDATION_ARC } from "@/data/course-foundation";
+import { PROFESSIONAL_ARC } from "@/data/course-professional";
+import { ADVANCED_ARC } from "@/data/course-advanced";
+import { MASTER_YEAR2_ARC } from "@/data/course-master-year2";
+import { MASTER_YEAR3_ARC } from "@/data/course-master-year3";
 
 export interface PlanInput {
   id: string;
@@ -45,6 +50,8 @@ export interface TimetableWeek {
   theme: string;
   /** "By the end of this week you will be able to…" */
   outcome: string;
+  /** One line of theory for the week (long-form courses only). */
+  theory?: string;
   days: TimetableDay[];
 }
 
@@ -66,10 +73,21 @@ const DAY_LABELS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
 /* repeat the middle stages.                                           */
 /* ------------------------------------------------------------------ */
 
-interface DaySpec {
+export interface DaySpec {
   purpose: string;
   keywords: string[];
   department?: Department;
+}
+
+/** One deliberate week of a long-form course arc: theme, outcome, one
+ *  line of original theory, the levels this week draws its exercises
+ *  from, and exactly 5 day specs (Mon–Fri). */
+export interface WeekSpec {
+  theme: string;
+  outcome: string;
+  theory?: string;
+  levels?: Level[];
+  days: DaySpec[];
 }
 
 interface WeekStage {
@@ -513,6 +531,32 @@ function curriculumFor(department: string): Curriculum {
 }
 
 /* ------------------------------------------------------------------ */
+/* Long-form course arcs — the 3-month / 6-month / 1-year / 3-year     */
+/* flagship courses. Each longer course CONTAINS the shorter ones as   */
+/* its opening, then goes deeper: the same ground revisited at a       */
+/* higher level with harder work, scene cycles, monologue cycles,      */
+/* audition seasons and a final performance project. The arc is a      */
+/* flat list of deliberate week specs, one per week of the course.     */
+/* ------------------------------------------------------------------ */
+
+const LONG_COURSE_ARCS: Record<string, WeekSpec[]> = {
+  "acting-foundation-3-months": FOUNDATION_ARC,
+  "professional-actor-6-months": [...FOUNDATION_ARC, ...PROFESSIONAL_ARC],
+  "advanced-actor-1-year": [
+    ...FOUNDATION_ARC,
+    ...PROFESSIONAL_ARC,
+    ...ADVANCED_ARC,
+  ],
+  "master-actor-3-years": [
+    ...FOUNDATION_ARC,
+    ...PROFESSIONAL_ARC,
+    ...ADVANCED_ARC,
+    ...MASTER_YEAR2_ARC,
+    ...MASTER_YEAR3_ARC,
+  ],
+};
+
+/* ------------------------------------------------------------------ */
 /* Exercise picking — deterministic, so the timetable never changes    */
 /* between renders. Keyword matches for the day's purpose come         */
 /* first; within a week, unused exercises are preferred; a stable      */
@@ -603,15 +647,21 @@ function stageForWeek(weekIndex: number, totalWeeks: number, stageCount: number)
 
 export function buildTimetable(input: PlanInput): BuiltTimetable {
   const curriculum = curriculumFor(input.department);
+  const arc = LONG_COURSE_ARCS[input.id];
   const seedBase = hashSeed(input.id);
   const weeks: TimetableWeek[] = [];
   for (let w = 0; w < input.weeks; w++) {
-    const stage = curriculum.stages[stageForWeek(w, input.weeks, curriculum.stages.length)];
+    const spec = arc?.[w];
+    // Long-form week: the arc's deliberate spec (theme, outcome, theory,
+    // explicit levels, 5 day specs). Anything without a spec falls back
+    // to the department curriculum's stages, so a short arc never breaks.
+    const daySpecs: DaySpec[] = spec?.days ??
+      curriculum.stages[stageForWeek(w, input.weeks, curriculum.stages.length)].days;
+    const allowed = spec?.levels ?? allowedLevels(input.level, w);
     const usedIds = new Set<string>();
-    const days: TimetableDay[] = stage.days.map((day, d) => {
+    const days: TimetableDay[] = daySpecs.map((day, d) => {
       const dept = day.department ?? (input.department === "All departments" ? "Voice" : input.department);
       const pool = EXERCISES.filter((e) => e.department === dept);
-      const allowed = allowedLevels(input.level, w);
       const exercises = pickDayExercises(
         pool,
         day.keywords,
@@ -630,7 +680,14 @@ export function buildTimetable(input: PlanInput): BuiltTimetable {
         totalMinutes: exercises.reduce((n, e) => n + e.minutes, 0),
       };
     });
-    weeks.push({ week: w + 1, theme: stage.theme, outcome: stage.outcome, days });
+    const stage = curriculum.stages[stageForWeek(w, input.weeks, curriculum.stages.length)];
+    weeks.push({
+      week: w + 1,
+      theme: spec?.theme ?? stage.theme,
+      outcome: spec?.outcome ?? stage.outcome,
+      theory: spec?.theory,
+      days,
+    });
   }
   return { weeks, planOutcome: curriculum.outcome };
 }

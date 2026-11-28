@@ -136,4 +136,72 @@ export const PLANS: TrainingPlan[] = [
       "Day 26–30: your best takes, recorded and reviewed",
     ],
   },
+  {
+    id: "acting-foundation-3-months",
+    title: "Acting Foundation",
+    department: "All departments",
+    weeks: 13,
+    level: "Beginner",
+    minutesPerDay: 25,
+    description:
+      "Three months, five days a week: the complete foundation of acting — voice, body, emotion, imagination and camera — built on the classic techniques taught at the world's top acting schools (Stanislavski, Meisner and more), explained in plain words with practical exercises every single day.",
+    dailyFocus: [
+      "Weeks 1–4: relax, breathe and imagine — the foundations",
+      "Weeks 5–8: voice, body and truthful listening",
+      "Weeks 9–11: emotion, imagination and your first scenes",
+      "Week 12: camera basics and your first self-tape",
+      "Week 13: your first monologue, performed and recorded",
+    ],
+  },
+  {
+    id: "professional-actor-6-months",
+    title: "Professional Actor",
+    department: "All departments",
+    weeks: 26,
+    level: "Intermediate",
+    minutesPerDay: 30,
+    description:
+      "Six months from foundation to working actor: Meisner repetition, sense memory, Chekhov's imagination, voice and movement training, camera technique and cold reading — the methods taught at the world's top acting schools, with practical scene work every week.",
+    dailyFocus: [
+      "Months 1–3: the full Acting Foundation course",
+      "Month 4: Meisner, sense memory and Chekhov",
+      "Month 5: voice, Laban movement and camera",
+      "Month 6: cold reading, auditions and scene cycles",
+      "Finish with a polished monologue and a self-tape",
+    ],
+  },
+  {
+    id: "advanced-actor-1-year",
+    title: "Advanced Actor",
+    department: "All departments",
+    weeks: 52,
+    level: "Advanced",
+    minutesPerDay: 40,
+    description:
+      "A full year of serious training: every major acting method in depth — Stanislavski, Meisner, Strasberg, Chekhov, Adler, Hagen, Viewpoints and Practical Aesthetics — plus classical text, dialect, screen acting and a full audition season.",
+    dailyFocus: [
+      "Months 1–6: the full Professional Actor course",
+      "Months 7–9: Chekhov, Practical Aesthetics and Viewpoints",
+      "Month 10: classical text and dialect",
+      "Months 11–12: screen acting and audition season",
+      "Finish the year with a full scene, performed and recorded",
+    ],
+  },
+  {
+    id: "master-actor-3-years",
+    title: "Master Actor",
+    department: "All departments",
+    weeks: 156,
+    level: "All levels",
+    minutesPerDay: 45,
+    description:
+      "Three years, the complete journey from beginner to professional actor: classical theatre, contemporary scene study, voice and movement mastery, screen acting, audition seasons, repertory work and a final performance project — the techniques taught at the world's top acting schools, rebuilt as daily practice in one app.",
+    dailyFocus: [
+      "Year 1: the full Advanced Actor course",
+      "Year 2: classical theatre, scene study and character work",
+      "Year 3: screen acting, auditions, repertory and production",
+      "Final term: your own full performance project",
+      "Train every weekday for three years — voice, body, emotion, camera",
+    ],
+  },
 ];

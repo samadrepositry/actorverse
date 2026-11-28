@@ -234,6 +234,14 @@ export default function PlanDetailView({
               sub={`By the end of this week you will be able to ${week.outcome}`}
             >
               {isCurrent && <span className="chip">This week</span>}
+              {week.theory && (
+                <p
+                  className="muted"
+                  style={{ margin: "0 0 10px", fontSize: "0.95rem" }}
+                >
+                  Theory: {week.theory}
+                </p>
+              )}
               <ul className="session-list">
               {week.days.map((day, d) => {
                 const date = dates[d];

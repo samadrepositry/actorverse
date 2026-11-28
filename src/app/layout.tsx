@@ -41,6 +41,20 @@ export default async function RootLayout({
           <main className="container">{children}</main>
           <footer className="site-footer">
             ACTORVERSE — Train Like an Athlete. Perform Like a Legend.
+            <p className="footer-contact-line">Questions? Contact the developer.</p>
+            <div className="footer-contact">
+              <a
+                className="btn btn-whatsapp"
+                href="https://wa.me/923033658452"
+                target="_blank"
+                rel="noreferrer"
+              >
+                WhatsApp
+              </a>
+              <a className="btn btn-line" href="mailto:contactasrind@gmail.com">
+                Email
+              </a>
+            </div>
           </footer>
         </div>
       </body>

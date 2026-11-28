@@ -22,6 +22,7 @@ import { enrollmentDetailHref } from "@/lib/planTimetable";
 import { showToast } from "@/components/Toast";
 import Accordion, { AccordionSection } from "@/components/Accordion";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 function formatDate(iso: string): string {
   try {
@@ -49,6 +50,7 @@ function describeCustom(row: EnrollmentRow): string {
 }
 
 export default function PlansPage() {
+  const router = useRouter();
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [enrollments, setEnrollments] = useState<EnrollmentRow[]>([]);
   const [message, setMessage] = useState<string | null>(null);
@@ -338,7 +340,23 @@ export default function PlansPage() {
           {enrollments.length > 0 && (
             <ul className="session-list">
               {enrollments.map((row) => (
-                <li key={row.id} style={{ display: "block" }}>
+                <li
+                  key={row.id}
+                  role="link"
+                  tabIndex={0}
+                  aria-label={`Open plan: ${row.plan_title}`}
+                  onClick={() => router.push(enrollmentDetailHref(row))}
+                  onKeyDown={(e) => {
+                    if (
+                      e.target === e.currentTarget &&
+                      (e.key === "Enter" || e.key === " ")
+                    ) {
+                      e.preventDefault();
+                      router.push(enrollmentDetailHref(row));
+                    }
+                  }}
+                  style={{ display: "block", cursor: "pointer" }}
+                >
                   <div
                     style={{
                       display: "flex",
@@ -361,6 +379,7 @@ export default function PlansPage() {
                     <Link
                       href={enrollmentDetailHref(row)}
                       className="btn btn-gold"
+                      onClick={(e) => e.stopPropagation()}
                     >
                       Open plan
                     </Link>
@@ -368,7 +387,10 @@ export default function PlansPage() {
                       type="button"
                       className="btn btn-line"
                       disabled={busyId === row.id}
-                      onClick={() => void handleUnenrol(row)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        void handleUnenrol(row);
+                      }}
                     >
                       Leave plan
                     </button>

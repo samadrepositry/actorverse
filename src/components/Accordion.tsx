@@ -4,6 +4,8 @@ import {
   Children,
   cloneElement,
   isValidElement,
+  useEffect,
+  useRef,
   useState,
   type ReactElement,
   type ReactNode,
@@ -19,6 +21,10 @@ export type AccordionSectionProps = {
   children: ReactNode;
   open?: boolean;
   onToggle?: () => void;
+  /** Called once when the section header scrolls into view — the
+   *  parent opens the section. Never called twice for one section,
+   *  and never re-opens a section the user closed on purpose. */
+  onAutoOpen?: () => void;
 };
 
 /** One collapsible section. The open state and toggle are injected
@@ -31,10 +37,39 @@ export function AccordionSection({
   children,
   open,
   onToggle,
+  onAutoOpen,
 }: AccordionSectionProps) {
+  const headRef = useRef<HTMLHeadingElement | null>(null);
+  const autoOpenedRef = useRef(false);
+  const onAutoOpenRef = useRef(onAutoOpen);
+  onAutoOpenRef.current = onAutoOpen;
+
+  // Auto-open on scroll: when this section's header scrolls into view
+  // (~30% of the header visible), open it once, in place. The page is
+  // never scrolled programmatically — the section just expands where
+  // it is. A section the user tapped closed stays closed.
+  useEffect(() => {
+    const head = headRef.current;
+    if (!head || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && !autoOpenedRef.current) {
+            autoOpenedRef.current = true;
+            onAutoOpenRef.current?.();
+            observer.disconnect();
+          }
+        }
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(head);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section className="section accordion-item" data-page={page}>
-      <h2 className="accordion-head">
+      <h2 className="accordion-head" ref={headRef}>
         <button
           type="button"
           className="accordion-btn"
@@ -75,9 +110,11 @@ export function AccordionSection({
 }
 
 /** Accordion wrapper for the sections below a page header.
- *  Tapping a section opens it and closes the others; tapping the open
- *  section closes it again. `page` sets the data-page accent for all
- *  its sections (defaults to "dashboard"). */
+ *  Sections are independent: tapping one opens or closes just that
+ *  section, and several (or all) can stay open at once. A section
+ *  also opens by itself the first time its header scrolls into view,
+ *  so scrolling through a page opens every section. `page` sets the
+ *  data-page accent for all its sections (defaults to "dashboard"). */
 export default function Accordion({
   defaultOpen,
   page = "dashboard",
@@ -87,7 +124,9 @@ export default function Accordion({
   page?: string;
   children: ReactNode;
 }) {
-  const [openId, setOpenId] = useState<string | null>(defaultOpen);
+  const [openIds, setOpenIds] = useState<Set<string>>(
+    () => new Set(defaultOpen ? [defaultOpen] : [])
+  );
 
   return (
     <div className="accordion">
@@ -95,11 +134,24 @@ export default function Accordion({
         if (!isValidElement(child)) return child;
         const el = child as ReactElement<AccordionSectionProps>;
         const id = el.props.id;
-        const isOpen = openId === id;
+        const isOpen = openIds.has(id);
         return cloneElement(el, {
           open: isOpen,
           page,
-          onToggle: () => setOpenId(isOpen ? null : id),
+          onToggle: () =>
+            setOpenIds((prev) => {
+              const next = new Set(prev);
+              if (next.has(id)) next.delete(id);
+              else next.add(id);
+              return next;
+            }),
+          onAutoOpen: () =>
+            setOpenIds((prev) => {
+              if (prev.has(id)) return prev;
+              const next = new Set(prev);
+              next.add(id);
+              return next;
+            }),
         });
       })}
     </div>

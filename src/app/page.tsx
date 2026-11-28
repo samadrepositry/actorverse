@@ -194,9 +194,11 @@ export default async function HomePage() {
             {myCourses.map(({ row, plan, week }) => {
               const accent = deptAccent(plan.department);
               return (
-                <div
+                <Link
                   key={row.id}
-                  className="card card-accent"
+                  href={enrollmentDetailHref(row)}
+                  className="card card-accent card-link"
+                  aria-label={`Open plan: ${plan.title}`}
                   style={
                     {
                       "--card-accent": accent.color,
@@ -231,14 +233,11 @@ export default async function HomePage() {
                     className="rowbtns"
                     style={{ marginTop: "auto", paddingTop: 14 }}
                   >
-                    <Link
-                      href={enrollmentDetailHref(row)}
-                      className="btn btn-gold"
-                    >
+                    <span className="btn btn-gold" aria-hidden="true">
                       Open plan
-                    </Link>
+                    </span>
                   </div>
-                </div>
+                </Link>
               );
             })}
           </div>

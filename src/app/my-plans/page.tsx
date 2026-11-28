@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase";
 import { deptAccent } from "@/lib/theme";
 import {
@@ -26,6 +27,7 @@ import { showToast } from "@/components/Toast";
 import Accordion, { AccordionSection } from "@/components/Accordion";
 
 export default function MyPlansPage() {
+  const router = useRouter();
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
   const [enrollments, setEnrollments] = useState<EnrollmentRow[]>([]);
   const [message, setMessage] = useState<string | null>(null);
@@ -127,12 +129,26 @@ export default function MyPlansPage() {
               <article
                 key={row.id}
                 className="card card-accent"
+                role="link"
+                tabIndex={0}
+                aria-label={`Open plan: ${plan.title}`}
+                onClick={() => router.push(enrollmentDetailHref(row))}
+                onKeyDown={(e) => {
+                  if (
+                    e.target === e.currentTarget &&
+                    (e.key === "Enter" || e.key === " ")
+                  ) {
+                    e.preventDefault();
+                    router.push(enrollmentDetailHref(row));
+                  }
+                }}
                 style={
                   {
                     "--card-accent": accent.color,
                     "--card-soft": accent.soft,
                     display: "flex",
                     flexDirection: "column",
+                    cursor: "pointer",
                   } as CSSProperties
                 }
               >
@@ -169,6 +185,7 @@ export default function MyPlansPage() {
                   <Link
                     href={enrollmentDetailHref(row)}
                     className="btn btn-gold"
+                    onClick={(e) => e.stopPropagation()}
                   >
                     Open plan
                   </Link>
@@ -176,7 +193,10 @@ export default function MyPlansPage() {
                     type="button"
                     className="btn btn-line"
                     disabled={busyId === row.id}
-                    onClick={() => void handleLeave(row)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      void handleLeave(row);
+                    }}
                   >
                     Leave plan
                   </button>

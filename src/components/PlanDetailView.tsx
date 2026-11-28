@@ -158,7 +158,7 @@ export default function PlanDetailView({
   }
 
   return (
-    <section className="section" data-page="plans">
+    <section className="section plan-detail" data-page="plans">
       <div className="page-head">
         <span className="eyebrow">Your training plan</span>
         <h1>{plan.title}</h1>
@@ -249,17 +249,27 @@ export default function PlanDetailView({
                         flexWrap: "wrap",
                       }}
                     >
-                      <strong>
+                      <strong style={{ fontSize: "1.08rem" }}>
                         {day.label} · {formatDayDate(date)}
                       </strong>
                       <span className="muted">
                         {done ? "✓ Done" : `≈${day.totalMinutes} min`}
                       </span>
                     </div>
-                    <p className="muted" style={{ margin: "4px 0 8px" }}>
+                    <p
+                      className="muted"
+                      style={{ margin: "6px 0 10px", fontSize: "0.95rem" }}
+                    >
                       Builds: {day.purpose}
                     </p>
-                    <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.7 }}>
+                    <ul
+                      style={{
+                        margin: 0,
+                        paddingLeft: 18,
+                        lineHeight: 2,
+                        fontSize: "1rem",
+                      }}
+                    >
                       {day.exercises.map((ex) => (
                         <li key={ex.id}>
                           {ex.title}{" "}
@@ -269,7 +279,7 @@ export default function PlanDetailView({
                           <Link
                             href={timerLink(ex)}
                             className="btn btn-line"
-                            style={{ marginLeft: 6, minHeight: 32, padding: "2px 10px" }}
+                            style={{ marginLeft: 6, minHeight: 40, padding: "6px 14px" }}
                           >
                             Start with timer
                           </Link>

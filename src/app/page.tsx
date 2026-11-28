@@ -71,7 +71,7 @@ export default async function HomePage() {
           <Link href="/exercises" className="btn btn-primary">
             Browse Exercises
           </Link>
-          <Link href="/timer" className="btn btn-secondary">
+          <Link href="/timer" className="btn btn-red">
             Open the Timer
           </Link>
           <Link href="/teleprompter" className="btn btn-secondary">

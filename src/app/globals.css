@@ -424,6 +424,19 @@ button {
   margin-top: 22px;
 }
 
+/* Phones: hero buttons two-across (Browse left, Timer right),
+   Teleprompter centred below. Desktop keeps one row. */
+@media (max-width: 700px) {
+  .hero-cta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero-cta > :nth-child(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+}
+
 /* Buttons */
 .btn {
   border: 0;

@@ -1750,6 +1750,81 @@ a.card-link:focus-visible {
   padding: 18px 0;
 }
 
+/* --- Day-by-day button + coverage view (plan detail) --- */
+/* Small enough to sit beside a day's total time on a phone row. */
+.btn.day-by-day-btn {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  gap: 6px;
+  white-space: nowrap;
+}
+/* The coverage panel keeps its header visible while the week grid
+   scrolls underneath it. */
+.coverage-modal {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+.coverage-modal .modal-head {
+  padding: 18px 22px 12px;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.coverage-body {
+  overflow-y: auto;
+  padding: 14px 22px 22px;
+}
+.coverage-week {
+  margin-bottom: 14px;
+}
+.coverage-week-title {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.coverage-days {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.coverage-day {
+  min-height: 44px;
+  padding: 6px 4px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.78rem;
+  line-height: 1.3;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.coverage-day:hover {
+  border-color: var(--line-gold);
+}
+.coverage-day.done {
+  border-color: var(--gold);
+  background: rgba(242, 201, 76, 0.12);
+  color: var(--gold);
+}
+.coverage-day.today {
+  box-shadow: 0 0 0 1.5px var(--gold);
+}
+.coverage-day-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
 /* --- Layout --- */
 .container {
   max-width: var(--container-max);

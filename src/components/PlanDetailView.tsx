@@ -24,6 +24,7 @@ import {
   buildTimetable,
   builtinPlanInput,
   currentWeekFrom,
+  dayKey,
   formatDayDate,
   formatEnrolledDate,
   isDayDone,
@@ -49,6 +50,38 @@ export default function PlanDetailView({
   const [messageOk, setMessageOk] = useState(false);
   const [busy, setBusy] = useState(false);
   const loadedOnce = useRef(false);
+
+  // Day-by-day coverage view (whole-plan timetable grid).
+  const [coverageOpen, setCoverageOpen] = useState(false);
+  const [openRequest, setOpenRequest] = useState<{
+    id: string;
+    nonce: number;
+  } | null>(null);
+  const jumpTimerRef = useRef<number | null>(null);
+
+  // Lock the page scroll while the coverage view is open, and close
+  // it with Escape. The timer is cleared on unmount.
+  useEffect(() => {
+    if (!coverageOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setCoverageOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [coverageOpen]);
+
+  useEffect(
+    () => () => {
+      if (jumpTimerRef.current !== null)
+        window.clearTimeout(jumpTimerRef.current);
+    },
+    [],
+  );
 
   const refresh = useCallback(async () => {
     setEnrollments(await listMyEnrollments());
@@ -126,6 +159,7 @@ export default function PlanDetailView({
   const anchorDate = enrollment
     ? enrollment.created_at
     : new Date().toISOString();
+  const todayKey = dayKey(new Date());
 
   async function handleEnrol() {
     const found = PLANS.find((p) => p.id === planId);
@@ -155,6 +189,20 @@ export default function PlanDetailView({
     setMessage("Left the plan.");
     showToast("Left the plan.");
     void refresh();
+  }
+
+  // Jump from the day-by-day view to one day on the page: close the
+  // view, open that day's week section, then scroll to the day's row.
+  function jumpToDay(weekNum: number, dayIndex: number) {
+    setCoverageOpen(false);
+    setOpenRequest({ id: `week-${weekNum}`, nonce: Date.now() });
+    if (jumpTimerRef.current !== null)
+      window.clearTimeout(jumpTimerRef.current);
+    jumpTimerRef.current = window.setTimeout(() => {
+      document
+        .getElementById(`day-${weekNum}-${dayIndex}`)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 350);
   }
 
   return (
@@ -222,7 +270,11 @@ export default function PlanDetailView({
         ))}
       </div>
 
-      <Accordion page="plans" defaultOpen={`week-${currentWeek}`}>
+      <Accordion
+        page="plans"
+        defaultOpen={`week-${currentWeek}`}
+        openRequest={openRequest}
+      >
         {timetable.weeks.map((week) => {
           const dates = weekDates(anchorDate, week.week - 1);
           const isCurrent = enrollment !== null && week.week === currentWeek;
@@ -239,7 +291,11 @@ export default function PlanDetailView({
                   className="muted"
                   style={{ margin: "0 0 10px", fontSize: "0.95rem" }}
                 >
-                  Theory: {week.theory}
+                  {/* The theory text in the data already starts with
+                      "Theory: " — strip a leading copy so the label
+                      reads exactly once. Values without the prefix
+                      are untouched. */}
+                  Theory: {week.theory.replace(/^Theory:\s*/i, "")}
                 </p>
               )}
               <ul className="session-list">
@@ -247,7 +303,11 @@ export default function PlanDetailView({
                 const date = dates[d];
                 const done = isDayDone(date, day.exercises, sessions);
                 return (
-                  <li key={day.dayIndex} style={{ display: "block" }}>
+                  <li
+                    key={day.dayIndex}
+                    id={`day-${week.week}-${day.dayIndex}`}
+                    style={{ display: "block" }}
+                  >
                     <div
                       style={{
                         display: "flex",
@@ -260,8 +320,37 @@ export default function PlanDetailView({
                       <strong style={{ fontSize: "1.08rem" }}>
                         {day.label} · {formatDayDate(date)}
                       </strong>
-                      <span className="muted">
-                        {done ? "✓ Done" : `≈${day.totalMinutes} min`}
+                      <span
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 8,
+                        }}
+                      >
+                        <span className="muted">
+                          {done ? "✓ Done" : `≈${day.totalMinutes} min`}
+                        </span>
+                        <button
+                          type="button"
+                          className="btn btn-line day-by-day-btn"
+                          onClick={() => setCoverageOpen(true)}
+                          aria-label={`Day-by-day timetable — open the full ${plan.weeks}-week view`}
+                        >
+                          <svg
+                            viewBox="0 0 24 24"
+                            width="14"
+                            height="14"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            aria-hidden="true"
+                          >
+                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                            <path d="M16 2v4M8 2v4M3 10h18" />
+                          </svg>
+                          Day by day
+                        </button>
                       </span>
                     </div>
                     <p
@@ -328,6 +417,91 @@ export default function PlanDetailView({
         <p className={messageOk ? "success" : "error"} role="status">
           {message}
         </p>
+      )}
+
+      {/* Day-by-day coverage view: every week, every day. Tapping a
+          day closes the view and jumps to that day's row. */}
+      {coverageOpen && (
+        <div
+          className="modal-overlay"
+          role="presentation"
+          onClick={() => setCoverageOpen(false)}
+        >
+          <div
+            className="modal coverage-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Day-by-day timetable — ${plan.title}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="modal-head">
+              <h2 className="modal-title">Day by day — {plan.title}</h2>
+              <button
+                type="button"
+                className="btn btn-line"
+                style={{ minHeight: 36, padding: "4px 12px" }}
+                onClick={() => setCoverageOpen(false)}
+              >
+                Close
+              </button>
+            </div>
+            <div className="coverage-body">
+              <p
+                className="muted"
+                style={{ margin: "0 0 12px", fontSize: "0.9rem" }}
+              >
+                Every week, every day. Tap a day to jump to it. ✓ comes
+                from your real saved sessions.
+              </p>
+              {timetable.weeks.map((w) => {
+                const wDates = weekDates(anchorDate, w.week - 1);
+                return (
+                  <div key={w.week} className="coverage-week">
+                    <p className="coverage-week-title">
+                      Week {w.week} — {w.theme}
+                    </p>
+                    <div className="coverage-days">
+                      {w.days.map((day, d) => {
+                        const date = wDates[d];
+                        const done = isDayDone(
+                          date,
+                          day.exercises,
+                          sessions,
+                        );
+                        const isToday = dayKey(date) === todayKey;
+                        return (
+                          <button
+                            key={day.dayIndex}
+                            type="button"
+                            className={`coverage-day${done ? " done" : ""}${
+                              isToday ? " today" : ""
+                            }`}
+                            onClick={() => jumpToDay(w.week, day.dayIndex)}
+                            aria-label={`${day.label}, ${formatDayDate(date)}${
+                              done ? ", done" : ""
+                            }${isToday ? ", today" : ""}`}
+                          >
+                            <span>
+                              {date.toLocaleDateString(undefined, {
+                                weekday: "short",
+                                day: "numeric",
+                              })}
+                            </span>
+                            {(done || isToday) && (
+                              <span className="coverage-day-tag">
+                                {done ? "✓ Done" : "Today"}
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
       )}
     </section>
   );

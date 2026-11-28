@@ -117,16 +117,31 @@ export function AccordionSection({
  *  data-page accent for all its sections (defaults to "dashboard"). */
 export default function Accordion({
   defaultOpen,
+  openRequest,
   page = "dashboard",
   children,
 }: {
   defaultOpen: string | null;
+  /** A parent can ask for one section to open (e.g. jumping to a day
+   *  from the day-by-day view). The nonce makes each request distinct,
+   *  so asking twice for the same section still works. */
+  openRequest?: { id: string; nonce: number } | null;
   page?: string;
   children: ReactNode;
 }) {
   const [openIds, setOpenIds] = useState<Set<string>>(
     () => new Set(defaultOpen ? [defaultOpen] : [])
   );
+
+  useEffect(() => {
+    if (!openRequest) return;
+    setOpenIds((prev) => {
+      if (prev.has(openRequest.id)) return prev;
+      const next = new Set(prev);
+      next.add(openRequest.id);
+      return next;
+    });
+  }, [openRequest]);
 
   return (
     <div className="accordion">

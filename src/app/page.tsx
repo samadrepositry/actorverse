@@ -1,6 +1,9 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import AuthForm from "@/components/AuthForm";
+import HomeAccordion, {
+  HomeAccordionSection,
+} from "@/components/HomeAccordion";
 import { createServerSupabaseClient } from "@/lib/supabase-server";
 import { DEPARTMENTS, EXERCISES } from "@/data/exercises";
 import { NAV_ACCENTS, deptAccent, type Accent } from "@/lib/theme";
@@ -52,6 +55,12 @@ export default async function HomePage() {
     }
   }
 
+  // Accordion default: a signed-in user with enrolments sees their
+  // courses open; everyone else sees "Why ACTORVERSE?" open so the page
+  // is never an empty list of closed headers. The sign-in card below
+  // stays fully visible for signed-out users.
+  const defaultOpen = user && myCourses.length > 0 ? "courses" : "why";
+
   return (
     <>
       <section className="hero">
@@ -74,7 +83,7 @@ export default async function HomePage() {
           <Link href="/timer" className="btn btn-red">
             Open the Timer
           </Link>
-          <Link href="/teleprompter" className="btn btn-secondary">
+          <Link href="/teleprompter" className="btn btn-green">
             Open the Teleprompter
           </Link>
         </div>
@@ -143,15 +152,12 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section" data-page="dashboard">
-        <div className="page-head">
-          <h2>My Enrolled Courses</h2>
-          <span className="accent-bar" aria-hidden="true"></span>
-          <p className="sub">
-            The plans you enrolled in — open one to see its week-by-week
-            timetable. All plans are free — Rs 0.
-          </p>
-        </div>
+      <HomeAccordion defaultOpen={defaultOpen}>
+        <HomeAccordionSection
+          id="courses"
+          title="My Enrolled Courses"
+          sub="The plans you enrolled in — open one to see its week-by-week timetable. All plans are free — Rs 0."
+        >
         {!user && (
           <div className="card card-accent" style={dsAccent(NAV_ACCENTS.plans)}>
             <h3>Sign in to see your enrolled courses</h3>
@@ -237,17 +243,12 @@ export default async function HomePage() {
             })}
           </div>
         )}
-      </section>
-
-      <section className="section" data-page="dashboard">
-        <div className="page-head">
-          <h2>Why ACTORVERSE?</h2>
-          <span className="accent-bar" aria-hidden="true"></span>
-          <p className="sub">
-            One app for the whole craft — practice, record, track and find
-            work, without paying for five different tools.
-          </p>
-        </div>
+        </HomeAccordionSection>
+        <HomeAccordionSection
+          id="why"
+          title="Why ACTORVERSE?"
+          sub="One app for the whole craft — practice, record, track and find work, without paying for five different tools."
+        >
         <div className="why-grid">
           <Link
             href="/exercises"
@@ -350,20 +351,12 @@ export default async function HomePage() {
           <strong>Everything is free right now — Rs 0.</strong> No trial, no
           card, no paywall. Every feature above is included.
         </div>
-      </section>
-
-      <section className="section" data-page="dashboard">
-        <div className="page-head">
-          <h2>
-            {user ? "Welcome back. Ready to train today?" : "Start training today"}
-          </h2>
-          <span className="accent-bar" aria-hidden="true"></span>
-          <p className="sub">
-            Pick a tool and start. Sign in to save your sessions and track your
-            progress — without an account, everything still works, it just does
-            not save.
-          </p>
-        </div>
+        </HomeAccordionSection>
+        <HomeAccordionSection
+          id="tools"
+          title={user ? "Welcome back. Ready to train today?" : "Start training today"}
+          sub="Pick a tool and start. Sign in to save your sessions and track your progress — without an account, everything still works, it just does not save."
+        >
         <div className="grid">
           <div className="card card-accent" style={dsAccent(NAV_ACCENTS.exercises)}>
             <span className="chip chip-accent" style={dsAccent(NAV_ACCENTS.exercises)}>Daily work</span>
@@ -527,7 +520,8 @@ export default async function HomePage() {
           <Link href="/admin">Admin</Link> — the owner claims the first Super
           Admin seat there.
         </div>
-      </section>
+        </HomeAccordionSection>
+      </HomeAccordion>
 
       {!user && (
         <section className="section" style={{ maxWidth: 560, margin: "0 auto" }}>

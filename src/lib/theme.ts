@@ -50,6 +50,7 @@ export const NAV_ACCENTS: Record<string, Accent> = {
   achievements: { color: "#ff8fd1", soft: "rgba(255, 143, 209, 0.18)" },
   community: { color: "#7ee0d2", soft: "rgba(126, 224, 210, 0.18)" },
   auditions: { color: "#ff8f6b", soft: "rgba(255, 143, 107, 0.18)" },
+  brain: { color: "#e879f9", soft: "rgba(232, 121, 249, 0.18)" },
   admin: { color: "#f2c94c", soft: "rgba(242, 201, 76, 0.18)" },
 };
 

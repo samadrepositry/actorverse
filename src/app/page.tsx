@@ -460,6 +460,19 @@ export default async function HomePage() {
               </Link>
             </div>
           </div>
+          <div className="card card-accent" style={dsAccent(NAV_ACCENTS.brain)}>
+            <span className="chip chip-accent" style={dsAccent(NAV_ACCENTS.brain)}>Memory</span>
+            <h3>Photographic Brain</h3>
+            <p>
+              A 30-day program to learn lines much faster — chunking,
+              memory palaces, cue lines and daily review, with your record.
+            </p>
+            <div className="rowbtns">
+              <Link href="/photographic-brain" className="btn btn-secondary">
+                Open
+              </Link>
+            </div>
+          </div>
           <div className="card card-accent" style={dsAccent(NAV_ACCENTS.coach)}>
             <span className="chip chip-accent" style={dsAccent(NAV_ACCENTS.coach)}>Ask</span>
             <h3>AI Coach</h3>

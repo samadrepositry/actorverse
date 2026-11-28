@@ -53,6 +53,9 @@ const ICONS: Record<string, React.ReactNode> = {
   admin: (
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8 7.5 10 4.3-2 7.5-5.4 7.5-10v-6Z" /><path d="m8.8 12 2.2 2.2 4.2-4.4" /></svg>
   ),
+  brain: (
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4a3.5 3.5 0 0 0-3.4 4.4A3.5 3.5 0 0 0 5 15a3.5 3.5 0 0 0 6.5 1.9V6.5A3.5 3.5 0 0 0 9.5 4Z" /><path d="M14.5 4a3.5 3.5 0 0 1 3.4 4.4A3.5 3.5 0 0 1 19 15a3.5 3.5 0 0 1-6.5 1.9" /><path d="M12 6.5v10.4M9 9.5c.8.8 1.6.8 2.4 0M13.6 12.5c.8.8 1.6.8 2.4 0" /></svg>
+  ),
 };
 
 const MAIN_NAV: NavItem[] = [
@@ -70,6 +73,7 @@ const MAIN_NAV: NavItem[] = [
   { href: "/achievements", label: "Achievements", icon: "achievements" },
   { href: "/community", label: "Community", icon: "community" },
   { href: "/auditions", label: "Auditions", icon: "auditions" },
+  { href: "/photographic-brain", label: "Photographic Brain", icon: "brain" },
 ];
 
 const ADMIN_NAV: NavItem = { href: "/admin", label: "Admin", icon: "admin" };

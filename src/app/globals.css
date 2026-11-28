@@ -1423,6 +1423,7 @@ main > section:nth-child(4) { animation-delay: 0.08s; }
 .section[data-page="achievements"] { --page-accent: #ff8fd1; }
 .section[data-page="community"] { --page-accent: #7ee0d2; }
 .section[data-page="auditions"] { --page-accent: #ff8f6b; }
+.section[data-page="brain"] { --page-accent: #e879f9; }
 .section[data-page="admin"] { --page-accent: #f2c94c; }
 
 /* "Why" numbers take their card's section colour. */

@@ -1,9 +1,9 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import AuthForm from "@/components/AuthForm";
-import HomeAccordion, {
-  HomeAccordionSection,
-} from "@/components/HomeAccordion";
+import Accordion, {
+  AccordionSection,
+} from "@/components/Accordion";
 import { createServerSupabaseClient } from "@/lib/supabase-server";
 import { DEPARTMENTS, EXERCISES } from "@/data/exercises";
 import { NAV_ACCENTS, deptAccent, type Accent } from "@/lib/theme";
@@ -152,8 +152,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <HomeAccordion defaultOpen={defaultOpen}>
-        <HomeAccordionSection
+      <Accordion defaultOpen={defaultOpen}>
+        <AccordionSection
           id="courses"
           title="My Enrolled Courses"
           sub="The plans you enrolled in — open one to see its week-by-week timetable. All plans are free — Rs 0."
@@ -243,8 +243,8 @@ export default async function HomePage() {
             })}
           </div>
         )}
-        </HomeAccordionSection>
-        <HomeAccordionSection
+        </AccordionSection>
+        <AccordionSection
           id="why"
           title="Why ACTORVERSE?"
           sub="One app for the whole craft — practice, record, track and find work, without paying for five different tools."
@@ -351,8 +351,8 @@ export default async function HomePage() {
           <strong>Everything is free right now — Rs 0.</strong> No trial, no
           card, no paywall. Every feature above is included.
         </div>
-        </HomeAccordionSection>
-        <HomeAccordionSection
+        </AccordionSection>
+        <AccordionSection
           id="tools"
           title={user ? "Welcome back. Ready to train today?" : "Start training today"}
           sub="Pick a tool and start. Sign in to save your sessions and track your progress — without an account, everything still works, it just does not save."
@@ -520,8 +520,8 @@ export default async function HomePage() {
           <Link href="/admin">Admin</Link> — the owner claims the first Super
           Admin seat there.
         </div>
-        </HomeAccordionSection>
-      </HomeAccordion>
+        </AccordionSection>
+      </Accordion>
 
       {!user && (
         <section className="section" style={{ maxWidth: 560, margin: "0 auto" }}>

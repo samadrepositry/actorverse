@@ -32,6 +32,7 @@ import type {
   ProfileRow,
 } from "@/lib/admin";
 import { EXERCISES, DEPARTMENTS } from "@/data/exercises";
+import Accordion, { AccordionSection } from "@/components/Accordion";
 import { MONOLOGUES } from "@/data/monologues";
 import { PLANS } from "@/data/plans";
 
@@ -287,22 +288,23 @@ export default function AdminPage() {
             </div>
           </div>
 
-          <div
-            className="card card-accent"
-            style={
-              {
-                marginTop: 16,
-                "--card-accent": "#f2c94c",
-                "--card-soft": "rgba(242, 201, 76, 0.10)",
-              } as CSSProperties
-            }
-          >
-            <h3 style={{ marginTop: 0 }}>
-              Subscriptions{" "}
-              <span className="badge-soft">
-                Free Mode {settings.freeMode ? "ON" : "OFF"}
-              </span>
-            </h3>
+          <Accordion page="admin" defaultOpen="subscriptions">
+            <AccordionSection id="subscriptions" title="Subscriptions">
+              <div
+                className="card card-accent"
+                style={
+                  {
+                    marginTop: 16,
+                    "--card-accent": "#f2c94c",
+                    "--card-soft": "rgba(242, 201, 76, 0.10)",
+                  } as CSSProperties
+                }
+              >
+                <p style={{ marginTop: 0 }}>
+                  <span className="badge-soft">
+                    Free Mode {settings.freeMode ? "ON" : "OFF"}
+                  </span>
+                </p>
             <p className="sub">
               Free Mode is ON by default — everything is free (Rs 0). Turn it
               off only when paid plans are ready. There is no payment gateway
@@ -374,18 +376,18 @@ export default function AdminPage() {
               </button>
             </div>
           </div>
-
-          <div
-            className="card card-accent"
-            style={
-              {
-                marginTop: 16,
-                "--card-accent": "#f2c94c",
-                "--card-soft": "rgba(242, 201, 76, 0.10)",
-              } as CSSProperties
-            }
-          >
-            <h3 style={{ marginTop: 0 }}>People &amp; roles</h3>
+            </AccordionSection>
+            <AccordionSection id="people" title="People & roles">
+              <div
+                className="card card-accent"
+                style={
+                  {
+                    marginTop: 16,
+                    "--card-accent": "#f2c94c",
+                    "--card-soft": "rgba(242, 201, 76, 0.10)",
+                  } as CSSProperties
+                }
+              >
             <p className="sub">
               Give a signed-up user an admin role. Removing the last Super
               Admin is blocked — add another Super Admin first.
@@ -438,10 +440,10 @@ export default function AdminPage() {
                 ))}
               </ul>
             )}
-          </div>
-
-          <div className="card card-flat" style={{ marginTop: 16 }}>
-            <h3 style={{ marginTop: 0 }}>Content</h3>
+              </div>
+            </AccordionSection>
+            <AccordionSection id="content" title="Content">
+              <div className="card card-flat" style={{ marginTop: 16 }}>
             <p className="sub">
               The training content lives in the app itself. Counts are live:
             </p>
@@ -467,7 +469,9 @@ export default function AdminPage() {
               To add or change an exercise, monologue or plan, edit the data
               files in the app code (<code>src/data/</code>) and redeploy.
             </p>
-          </div>
+              </div>
+            </AccordionSection>
+          </Accordion>
         </>
       )}
 

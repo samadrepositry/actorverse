@@ -8,6 +8,7 @@ import type { CSSProperties } from "react";
 import { createServerSupabaseClient } from "@/lib/supabase-server";
 import { isSupabaseConfigured } from "@/lib/supabase-shared";
 import { computeAchievements } from "@/lib/achievements";
+import Accordion, { AccordionSection } from "@/components/Accordion";
 import type { SessionRow } from "@/lib/achievements";
 
 export default async function AchievementsPage() {
@@ -112,21 +113,25 @@ export default async function AchievementsPage() {
             </div>
           </div>
 
-          <div className="badge-grid">
-            {summary.badges.map((badge) => (
-              <div
-                key={badge.id}
-                className={`badge ${badge.earned ? "badge-earned" : "badge-locked"}`}
-              >
-                <span className="badge-icon" aria-hidden="true">
-                  {badge.earned ? "★" : "☆"}
-                </span>
-                <h3>{badge.title}</h3>
-                <p>{badge.description}</p>
-                <p className="badge-progress">{badge.progress}</p>
+          <Accordion page="achievements" defaultOpen="badges">
+            <AccordionSection id="badges" title="Badges">
+              <div className="badge-grid">
+                {summary.badges.map((badge) => (
+                  <div
+                    key={badge.id}
+                    className={`badge ${badge.earned ? "badge-earned" : "badge-locked"}`}
+                  >
+                    <span className="badge-icon" aria-hidden="true">
+                      {badge.earned ? "★" : "☆"}
+                    </span>
+                    <h3>{badge.title}</h3>
+                    <p>{badge.description}</p>
+                    <p className="badge-progress">{badge.progress}</p>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </AccordionSection>
+          </Accordion>
 
           {summary.totalSessions === 0 && (
             <p className="note">

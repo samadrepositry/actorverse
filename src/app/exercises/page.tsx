@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 import { DEPARTMENTS, EXERCISES, exercisesFor } from "@/data/exercises";
 import type { Department } from "@/data/exercises";
+import Accordion, { AccordionSection } from "@/components/Accordion";
 import { DEPT_ACCENTS } from "@/lib/theme";
 
 type Filter = Department | "All";
@@ -13,6 +14,16 @@ export default function ExercisesPage() {
   const router = useRouter();
   const [filter, setFilter] = useState<Filter>("All");
   const list = exercisesFor(filter);
+
+  // Department groups present in the filtered list, in DEPARTMENTS
+  // order. Each group becomes one accordion section; the search/filter
+  // controls above stay outside the accordion and always visible.
+  const groups = DEPARTMENTS.map((d) => ({
+    department: d,
+    items: list.filter((ex) => ex.department === d),
+  })).filter((g) => g.items.length > 0);
+  const firstGroupId =
+    groups.length > 0 ? `dept-${groups[0].department.toLowerCase()}` : null;
 
   function startWithTimer(exerciseId: string) {
     const ex = EXERCISES.find((e) => e.id === exerciseId);
@@ -64,47 +75,60 @@ export default function ExercisesPage() {
       <p className="sub" aria-live="polite">
         Showing {list.length} exercise{list.length === 1 ? "" : "s"}.
       </p>
-      <div className="grid">
-        {list.map((ex) => (
-          <article
-            key={ex.id}
-            className="card card-accent"
-            style={
-              {
-                "--card-accent": DEPT_ACCENTS[ex.department].color,
-                "--card-soft": DEPT_ACCENTS[ex.department].soft,
-              } as CSSProperties
-            }
+      {/* key={filter} resets the accordion when the filter changes, so
+          the first department group of the new list starts open. */}
+      <Accordion page="exercises" key={filter} defaultOpen={firstGroupId}>
+        {groups.map((g) => (
+          <AccordionSection
+            key={g.department}
+            id={`dept-${g.department.toLowerCase()}`}
+            title={g.department}
+            sub={`${g.items.length} exercise${g.items.length === 1 ? "" : "s"}`}
           >
-            <span
-              className="chip"
-              style={
-                {
-                  "--dept": DEPT_ACCENTS[ex.department].color,
-                  "--dept-soft": DEPT_ACCENTS[ex.department].soft,
-                } as CSSProperties
-              }
-            >
-              {ex.department}
-            </span>
-            <h3>{ex.title}</h3>
-            <p>{ex.description}</p>
-            <div className="meta">
-              <span>{ex.minutes} min</span>
-              <span>{ex.level}</span>
+            <div className="grid">
+              {g.items.map((ex) => (
+                <article
+                  key={ex.id}
+                  className="card card-accent"
+                  style={
+                    {
+                      "--card-accent": DEPT_ACCENTS[ex.department].color,
+                      "--card-soft": DEPT_ACCENTS[ex.department].soft,
+                    } as CSSProperties
+                  }
+                >
+                  <span
+                    className="chip"
+                    style={
+                      {
+                        "--dept": DEPT_ACCENTS[ex.department].color,
+                        "--dept-soft": DEPT_ACCENTS[ex.department].soft,
+                      } as CSSProperties
+                    }
+                  >
+                    {ex.department}
+                  </span>
+                  <h3>{ex.title}</h3>
+                  <p>{ex.description}</p>
+                  <div className="meta">
+                    <span>{ex.minutes} min</span>
+                    <span>{ex.level}</span>
+                  </div>
+                  <div className="rowbtns">
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() => startWithTimer(ex.id)}
+                    >
+                      Start with timer
+                    </button>
+                  </div>
+                </article>
+              ))}
             </div>
-            <div className="rowbtns">
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => startWithTimer(ex.id)}
-              >
-                Start with timer
-              </button>
-            </div>
-          </article>
+          </AccordionSection>
         ))}
-      </div>
+      </Accordion>
     </section>
   );
 }

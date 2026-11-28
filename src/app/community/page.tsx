@@ -10,6 +10,7 @@ import { createClient, isSupabaseConfigured } from "@/lib/supabase";
 import { createPost, deleteMyPost, listPosts } from "@/lib/community";
 import type { PostWithAuthor } from "@/lib/community";
 import { showToast } from "@/components/Toast";
+import Accordion, { AccordionSection } from "@/components/Accordion";
 
 function formatDate(iso: string): string {
   try {
@@ -154,8 +155,16 @@ export default function CommunityPage() {
             </div>
           </div>
 
-          <div className="card card-flat">
-            <h3 style={{ marginTop: 0 }}>Latest posts</h3>
+          <Accordion page="community" defaultOpen="latest-posts">
+            <AccordionSection
+              id="latest-posts"
+              title={
+                posts.length > 0
+                  ? `Latest posts (${posts.length})`
+                  : "Latest posts"
+              }
+            >
+              <div className="card card-flat">
             {posts.length === 0 && (
               <p className="empty">
                 <strong>No posts yet.</strong>Be the first to share something.
@@ -208,7 +217,9 @@ export default function CommunityPage() {
                 ))}
               </ul>
             )}
-          </div>
+              </div>
+            </AccordionSection>
+          </Accordion>
         </>
       )}
 

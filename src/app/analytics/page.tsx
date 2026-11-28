@@ -5,6 +5,7 @@ import { isSupabaseConfigured } from "@/lib/supabase-shared";
 import { DEPARTMENTS } from "@/data/exercises";
 import { deptAccent } from "@/lib/theme";
 import GoalSetter from "@/components/GoalSetter";
+import Accordion, { AccordionSection } from "@/components/Accordion";
 
 interface SessionRow {
   id: string;
@@ -250,14 +251,18 @@ export default async function AnalyticsPage() {
         </div>
       </div>
 
-      <div className="grid" style={{ marginTop: 18 }}>
-        <BarChart
-          title="Last 7 days (minutes)"
-          data={last7}
-          accent="linear-gradient(180deg, #aab8ff 0%, #8fa8ff 100%)"
-        />
-        <BarChart title="Last 30 days (minutes)" data={last30} compact />
-      </div>
+      <Accordion page="analytics" defaultOpen="charts">
+        <AccordionSection id="charts" title="Practice charts">
+          <div className="grid" style={{ marginTop: 18 }}>
+            <BarChart
+              title="Last 7 days (minutes)"
+              data={last7}
+              accent="linear-gradient(180deg, #aab8ff 0%, #8fa8ff 100%)"
+            />
+            <BarChart title="Last 30 days (minutes)" data={last30} compact />
+          </div>
+        </AccordionSection>
+      </Accordion>
 
       <div className="grid" style={{ marginTop: 14 }}>
         <div
@@ -294,73 +299,78 @@ export default async function AnalyticsPage() {
             <GoalSetter currentGoal={weeklyGoal} />
           </div>
         </div>
-        <div
-          className="card card-accent"
-          style={
-            {
-              "--card-accent": "#8fa8ff",
-              "--card-soft": "rgba(143, 168, 255, 0.10)",
-            } as CSSProperties
-          }
-        >
-          <h3>Progress by department</h3>
-          {DEPARTMENTS.map((dept) => {
-            const mins = byDepartment.get(dept) ?? 0;
-            return (
-              <div key={dept} className="progress-row">
-                <span>{dept}</span>
-                <div
-                  className="track"
-                  style={
-                    { "--dept": deptAccent(dept).color } as CSSProperties
-                  }
-                >
-                  <i style={{ width: `${(mins / maxDeptMinutes) * 100}%` }} />
-                </div>
-                <span>{mins} min</span>
-              </div>
-            );
-          })}
-          {sessions.length === 0 && (
-            <p style={{ marginTop: 10 }}>
-              No sessions yet — finish a timer session and it will show up here.
-            </p>
-          )}
-        </div>
       </div>
 
-      <div className="card card-flat" style={{ marginTop: 14 }}>
-        <h3>Recent sessions</h3>
-        {sessions.length === 0 ? (
-          <p className="empty">
-            <strong>No sessions yet.</strong>Use the timer to log your first
-            practice.
-          </p>
-        ) : (
-          <ul className="session-list">
-            {sessions.slice(0, 20).map((s) => (
-              <li key={s.id}>
-                <span>
-                  <strong>{s.exercise_title}</strong>
-                  <br />
-                  <span className="muted">
-                    {s.department} ·{" "}
-                    {new Date(s.created_at).toLocaleString("en-GB", {
-                      day: "numeric",
-                      month: "short",
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    })}
-                  </span>
-                </span>
-                <span>
-                  <strong>{s.minutes} min</strong>
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+      <Accordion page="analytics" defaultOpen="departments">
+        <AccordionSection id="departments" title="Progress by department">
+          <div
+            className="card card-accent"
+            style={
+              {
+                "--card-accent": "#8fa8ff",
+                "--card-soft": "rgba(143, 168, 255, 0.10)",
+              } as CSSProperties
+            }
+          >
+            {DEPARTMENTS.map((dept) => {
+              const mins = byDepartment.get(dept) ?? 0;
+              return (
+                <div key={dept} className="progress-row">
+                  <span>{dept}</span>
+                  <div
+                    className="track"
+                    style={
+                      { "--dept": deptAccent(dept).color } as CSSProperties
+                    }
+                  >
+                    <i style={{ width: `${(mins / maxDeptMinutes) * 100}%` }} />
+                  </div>
+                  <span>{mins} min</span>
+                </div>
+              );
+            })}
+            {sessions.length === 0 && (
+              <p style={{ marginTop: 10 }}>
+                No sessions yet — finish a timer session and it will show up
+                here.
+              </p>
+            )}
+          </div>
+        </AccordionSection>
+        <AccordionSection id="recent" title="Recent sessions">
+          <div className="card card-flat" style={{ marginTop: 14 }}>
+            {sessions.length === 0 ? (
+              <p className="empty">
+                <strong>No sessions yet.</strong>Use the timer to log your first
+                practice.
+              </p>
+            ) : (
+              <ul className="session-list">
+                {sessions.slice(0, 20).map((s) => (
+                  <li key={s.id}>
+                    <span>
+                      <strong>{s.exercise_title}</strong>
+                      <br />
+                      <span className="muted">
+                        {s.department} ·{" "}
+                        {new Date(s.created_at).toLocaleString("en-GB", {
+                          day: "numeric",
+                          month: "short",
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
+                      </span>
+                    </span>
+                    <span>
+                      <strong>{s.minutes} min</strong>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </AccordionSection>
+      </Accordion>
     </section>
   );
 }

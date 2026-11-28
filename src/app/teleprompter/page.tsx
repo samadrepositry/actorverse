@@ -30,6 +30,7 @@ import {
 } from "@/lib/scripts";
 import { extractPdfTextFromUrl } from "@/lib/pdfText";
 import { showToast } from "@/components/Toast";
+import Accordion, { AccordionSection } from "@/components/Accordion";
 
 const SHOTS: { id: ShotSize; label: string; hint: string }[] = [
   { id: "wide", label: "Wide Shot", hint: "Full body, head to feet" },
@@ -1300,12 +1301,16 @@ function TeleprompterPageInner() {
         </div>
       )}
 
-      <p className="note">
-        <strong>About saving:</strong> your take saves itself to Studio
-        when you stop recording. Save to phone downloads it to your
-        gallery — true automatic saving to the gallery only exists in a
-        native app.
-      </p>
+      <Accordion page="teleprompter" defaultOpen={null}>
+        <AccordionSection id="about-saving" title="About saving">
+          <p className="note">
+            <strong>About saving:</strong> your take saves itself to Studio
+            when you stop recording. Save to phone downloads it to your
+            gallery — true automatic saving to the gallery only exists in a
+            native app.
+          </p>
+        </AccordionSection>
+      </Accordion>
     </section>
   );
 }

@@ -20,6 +20,7 @@ import {
 import type { EnrollmentRow } from "@/lib/plans";
 import { enrollmentDetailHref } from "@/lib/planTimetable";
 import { showToast } from "@/components/Toast";
+import Accordion, { AccordionSection } from "@/components/Accordion";
 import Link from "next/link";
 
 function formatDate(iso: string): string {
@@ -160,6 +161,12 @@ export default function PlansPage() {
         </p>
       )}
 
+      <Accordion page="plans" defaultOpen="plans">
+        <AccordionSection
+          id="plans"
+          title="Training Plans"
+          sub="All plans are free — Rs 0."
+        >
       <div className="grid">
         {PLANS.map((plan) => (
           <article
@@ -236,6 +243,8 @@ export default function PlansPage() {
           </article>
         ))}
       </div>
+        </AccordionSection>
+      </Accordion>
 
       <div className="card card-gold" style={{ marginTop: 16 }}>
         <h3 style={{ marginTop: 0 }}>Build your own plan</h3>
@@ -319,6 +328,8 @@ export default function PlansPage() {
       </div>
 
       {signedIn === true && (
+        <Accordion page="plans" defaultOpen="my-plans">
+          <AccordionSection id="my-plans" title="My plans">
         <div className="card card-flat" style={{ marginTop: 16 }}>
           <h3 style={{ marginTop: 0 }}>My plans</h3>
           {enrollments.length === 0 && (
@@ -367,6 +378,8 @@ export default function PlansPage() {
             </ul>
           )}
         </div>
+          </AccordionSection>
+        </Accordion>
       )}
 
       {message && (

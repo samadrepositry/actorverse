@@ -7,6 +7,7 @@
 
 import { useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import Accordion, { AccordionSection } from "@/components/Accordion";
 
 interface ChatMsg {
   role: "user" | "coach";
@@ -318,8 +319,9 @@ export default function CoachPage() {
         )}
       </div>
 
-      <div className="card card-flat" style={{ marginTop: 14 }}>
-        <h3 style={{ marginTop: 0 }}>Try one of these</h3>
+      <Accordion page="coach" defaultOpen="starters">
+        <AccordionSection id="starters" title="Try one of these">
+          <div className="card card-flat" style={{ marginTop: 14 }}>
         <div className="rowbtns" style={{ marginTop: 0 }}>
           {STARTERS.map((s) => (
             <button
@@ -333,7 +335,9 @@ export default function CoachPage() {
             </button>
           ))}
         </div>
-      </div>
+          </div>
+        </AccordionSection>
+      </Accordion>
     </section>
   );
 }

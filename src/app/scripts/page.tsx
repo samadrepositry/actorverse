@@ -20,6 +20,7 @@ import {
 } from "@/lib/scripts";
 import type { ScriptRow } from "@/lib/scripts";
 import { showToast } from "@/components/Toast";
+import Accordion, { AccordionSection } from "@/components/Accordion";
 
 function formatDate(iso: string): string {
   try {
@@ -360,8 +361,16 @@ export default function ScriptsPage() {
             </div>
           </div>
 
-          <div className="card card-flat">
-            <h3 style={{ marginTop: 0 }}>My scripts</h3>
+          <Accordion page="scripts" defaultOpen="my-scripts">
+            <AccordionSection
+              id="my-scripts"
+              title={
+                scripts.length > 0
+                  ? `My scripts (${scripts.length})`
+                  : "My scripts"
+              }
+            >
+              <div className="card card-flat">
             {scripts.length === 0 && (
               <p className="empty">
                 <strong>No scripts yet.</strong>Upload your first PDF above.
@@ -471,7 +480,9 @@ export default function ScriptsPage() {
                 ))}
               </ul>
             )}
-          </div>
+              </div>
+            </AccordionSection>
+          </Accordion>
         </>
       )}
 

@@ -23,6 +23,7 @@ import {
   resolvePlanInput,
 } from "@/lib/planTimetable";
 import { showToast } from "@/components/Toast";
+import Accordion, { AccordionSection } from "@/components/Accordion";
 
 export default function MyPlansPage() {
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
@@ -97,7 +98,10 @@ export default function MyPlansPage() {
         </p>
       )}
 
-      {signedIn === true && enrollments.length === 0 && (
+      {signedIn === true && (
+        <Accordion page="plans" defaultOpen="enrolled">
+          <AccordionSection id="enrolled" title="My Enrolled Courses">
+      {enrollments.length === 0 && (
         <div className="card card-flat">
           <h3 style={{ marginTop: 0 }}>No enrolled courses yet</h3>
           <p className="sub">
@@ -112,7 +116,7 @@ export default function MyPlansPage() {
         </div>
       )}
 
-      {signedIn === true && enrollments.length > 0 && (
+      {enrollments.length > 0 && (
         <div className="grid">
           {enrollments.map((row) => {
             const plan = resolvePlanInput(row);
@@ -181,6 +185,9 @@ export default function MyPlansPage() {
             );
           })}
         </div>
+      )}
+          </AccordionSection>
+        </Accordion>
       )}
 
       {message && (

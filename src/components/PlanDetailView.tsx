@@ -9,11 +9,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
 import Link from "next/link";
 import { createClient, isSupabaseConfigured } from "@/lib/supabase";
 import { PLANS } from "@/data/plans";
-import { deptAccent } from "@/lib/theme";
 import {
   enrolPlan,
   listMyEnrollments,
@@ -35,6 +33,7 @@ import {
 } from "@/lib/planTimetable";
 import type { PlanInput } from "@/lib/planTimetable";
 import { showToast } from "@/components/Toast";
+import Accordion, { AccordionSection } from "@/components/Accordion";
 
 export default function PlanDetailView({
   planId,
@@ -127,7 +126,6 @@ export default function PlanDetailView({
   const anchorDate = enrollment
     ? enrollment.created_at
     : new Date().toISOString();
-  const accent = deptAccent(plan.department);
 
   async function handleEnrol() {
     const found = PLANS.find((p) => p.id === planId);
@@ -210,7 +208,7 @@ export default function PlanDetailView({
         {timetable.weeks.map((w) => (
           <a
             key={w.week}
-            href={`#week-${w.week}`}
+            href={`#section-week-${w.week}`}
             className="btn btn-line"
             style={
               enrollment !== null && w.week === currentWeek
@@ -224,41 +222,19 @@ export default function PlanDetailView({
         ))}
       </div>
 
-      {timetable.weeks.map((week) => {
-        const dates = weekDates(anchorDate, week.week - 1);
-        const isCurrent = enrollment !== null && week.week === currentWeek;
-        return (
-          <article
-            key={week.week}
-            id={`week-${week.week}`}
-            className={"card " + (isCurrent ? "card-gold" : "card-accent")}
-            style={
-              {
-                "--card-accent": accent.color,
-                "--card-soft": accent.soft,
-                marginBottom: 16,
-                scrollMarginTop: 84,
-              } as CSSProperties
-            }
-          >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                gap: 12,
-                alignItems: "baseline",
-                flexWrap: "wrap",
-              }}
+      <Accordion page="plans" defaultOpen={`week-${currentWeek}`}>
+        {timetable.weeks.map((week) => {
+          const dates = weekDates(anchorDate, week.week - 1);
+          const isCurrent = enrollment !== null && week.week === currentWeek;
+          return (
+            <AccordionSection
+              key={week.week}
+              id={`week-${week.week}`}
+              title={`Week ${week.week} — ${week.theme}`}
+              sub={`By the end of this week you will be able to ${week.outcome}`}
             >
-              <h3 style={{ margin: 0 }}>
-                Week {week.week} — {week.theme}
-              </h3>
               {isCurrent && <span className="chip">This week</span>}
-            </div>
-            <p className="sub" style={{ marginTop: 8 }}>
-              By the end of this week you will be able to {week.outcome}
-            </p>
-            <ul className="session-list">
+              <ul className="session-list">
               {week.days.map((day, d) => {
                 const date = dates[d];
                 const done = isDayDone(date, day.exercises, sessions);
@@ -303,10 +279,11 @@ export default function PlanDetailView({
                   </li>
                 );
               })}
-            </ul>
-          </article>
-        );
-      })}
+              </ul>
+            </AccordionSection>
+          );
+        })}
+      </Accordion>
 
       <p className="note">
         ✓ marks come from your real saved sessions — finish a timer session

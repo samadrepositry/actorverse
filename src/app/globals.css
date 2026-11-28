@@ -1599,18 +1599,18 @@ small,
 /* --- Home accordion: tap a section header to open it; opening one
    closes the others, so the home page stays compact on phones. The
    hero is never part of the accordion. --- */
-.home-accordion-head {
+.accordion-head {
   margin: 0;
 }
 /* The generic .section[data-page] > h2 rule adds its own gold bar and
    bottom padding — the accordion header carries its own bar instead. */
-.section[data-page] > h2.home-accordion-head {
+.section[data-page] > h2.accordion-head {
   padding-bottom: 0;
 }
-.section[data-page] > h2.home-accordion-head::after {
+.section[data-page] > h2.accordion-head::after {
   content: none;
 }
-.home-accordion-btn {
+.accordion-btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1625,17 +1625,17 @@ small,
   color: inherit;
   text-align: left;
 }
-.home-accordion-btn:focus-visible {
+.accordion-btn:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 4px;
   border-radius: 8px;
 }
-.home-accordion-title {
+.accordion-title {
   font-size: clamp(1.5rem, 4vw, 2rem);
   font-weight: 800;
   line-height: 1.2;
 }
-.home-accordion-head .accent-bar {
+.accordion-head .accent-bar {
   display: block;
   width: 54px;
   height: 4px;
@@ -1644,16 +1644,16 @@ small,
   box-shadow: 0 0 14px var(--page-accent, var(--gold));
   margin: 10px 0 0;
 }
-.home-accordion-chevron {
+.accordion-chevron {
   flex: 0 0 auto;
   display: inline-flex;
   color: var(--gold);
   transition: transform 0.25s ease;
 }
-.home-accordion-btn[aria-expanded="true"] .home-accordion-chevron {
+.accordion-btn[aria-expanded="true"] .accordion-chevron {
   transform: rotate(180deg);
 }
-.home-accordion-body {
+.accordion-body {
   display: grid;
   grid-template-rows: 0fr;
   visibility: hidden;
@@ -1661,18 +1661,18 @@ small,
     grid-template-rows 0.25s ease,
     visibility 0s linear 0.25s;
 }
-.home-accordion-body.open {
+.accordion-body.open {
   grid-template-rows: 1fr;
   visibility: visible;
   transition:
     grid-template-rows 0.25s ease,
     visibility 0s linear 0s;
 }
-.home-accordion-inner {
+.accordion-inner {
   overflow: hidden;
   min-height: 0;
 }
-.home-accordion-inner > .sub {
+.accordion-inner > .sub {
   margin-top: 12px;
 }
 

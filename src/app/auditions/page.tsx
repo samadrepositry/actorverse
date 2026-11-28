@@ -18,6 +18,7 @@ import {
 } from "@/lib/community";
 import type { ApplicationRow, AuditionRow } from "@/lib/community";
 import { showToast } from "@/components/Toast";
+import Accordion, { AccordionSection } from "@/components/Accordion";
 
 function formatDate(iso: string): string {
   try {
@@ -240,8 +241,16 @@ export default function AuditionsPage() {
             </div>
           </div>
 
-          <div className="card card-flat" style={{ marginBottom: 14 }}>
-            <h3 style={{ marginTop: 0 }}>Open auditions</h3>
+          <Accordion page="auditions" defaultOpen="open-auditions">
+            <AccordionSection
+              id="open-auditions"
+              title={
+                auditions.length > 0
+                  ? `Open auditions (${auditions.length})`
+                  : "Open auditions"
+              }
+            >
+              <div className="card card-flat" style={{ marginBottom: 14 }}>
             {auditions.length === 0 && (
               <p className="empty">
                 <strong>No auditions yet.</strong>Post the first one above.
@@ -384,10 +393,17 @@ export default function AuditionsPage() {
                 ))}
               </ul>
             )}
-          </div>
-
-          <div className="card card-flat">
-            <h3 style={{ marginTop: 0 }}>My applications</h3>
+              </div>
+            </AccordionSection>
+            <AccordionSection
+              id="my-applications"
+              title={
+                myApplications.length > 0
+                  ? `My applications (${myApplications.length})`
+                  : "My applications"
+              }
+            >
+              <div className="card card-flat">
             {myApplications.length === 0 && (
               <p className="sub">You have not applied to any audition yet.</p>
             )}
@@ -407,7 +423,9 @@ export default function AuditionsPage() {
                 })}
               </ul>
             )}
-          </div>
+              </div>
+            </AccordionSection>
+          </Accordion>
         </>
       )}
 

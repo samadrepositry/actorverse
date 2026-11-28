@@ -20,6 +20,7 @@ import {
 } from "@/lib/recordings";
 import type { RecordingRow, UploadResult } from "@/lib/recordings";
 import { showToast } from "@/components/Toast";
+import Accordion, { AccordionSection } from "@/components/Accordion";
 
 const SHOTS: { id: ShotSize; label: string; hint: string }[] = [
   { id: "wide", label: "Wide Shot", hint: "Full body, head to feet" },
@@ -588,8 +589,17 @@ export default function StudioPage() {
         )}
       </div>
 
+      <Accordion page="studio" defaultOpen="recordings">
+        <AccordionSection
+          id="recordings"
+          title={
+            recordings.length > 0
+              ? `My Private Recordings (${recordings.length})`
+              : "My Private Recordings"
+          }
+          sub="Your saved takes — Play, Save to phone, or Delete."
+        >
       <div className="card card-flat">
-        <h3 style={{ marginTop: 0 }}>My Private Recordings</h3>
         {signedIn === false && (
           <p className="note">
             Sign in to see your saved takes here. Takes you save to your phone
@@ -679,6 +689,8 @@ export default function StudioPage() {
           </p>
         )}
       </div>
+        </AccordionSection>
+      </Accordion>
 
       <p className="note">
         <strong>About saving:</strong> your take saves to Studio

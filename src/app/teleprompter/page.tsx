@@ -899,7 +899,7 @@ function TeleprompterPageInner() {
                 style={{ display: "none" }}
                 onChange={(e) => void handleScanFile(e.target.files?.[0])}
               />
-              <label className="btn btn-secondary" htmlFor="scan-upload">
+              <label className="btn btn-green" htmlFor="scan-upload">
                 Upload an image
               </label>
               <input
@@ -932,7 +932,7 @@ function TeleprompterPageInner() {
                   </button>
                   <button
                     type="button"
-                    className="btn btn-secondary"
+                    className="btn btn-green"
                     disabled={scanBusy}
                     onClick={() => void handlePhoneScan()}
                   >

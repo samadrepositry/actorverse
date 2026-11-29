@@ -566,9 +566,9 @@ h2 {
   margin-bottom: 16px;
 }
 .fbtn {
-  border: 1.5px solid var(--line);
-  background: var(--surface);
-  color: var(--ink-2);
+  border: 1.5px solid #22c55e;
+  background: #22c55e;
+  color: #052e12;
   border-radius: 999px;
   padding: 8px 14px;
   font-weight: 600;
@@ -578,6 +578,9 @@ h2 {
   background: var(--gold-gradient);
   border-color: var(--gold);
   color: #241a02;
+}
+.fbtn:disabled {
+  opacity: 0.55;
 }
 
 /* Teleprompter script-source tabs */
@@ -687,12 +690,12 @@ h2 {
   margin: 16px 0;
 }
 .preset {
-  border: 1.5px solid var(--line);
-  background: var(--surface-2);
+  border: 1.5px solid #22c55e;
+  background: #22c55e;
   border-radius: 999px;
   padding: 9px 16px;
   font-weight: 700;
-  color: var(--ink);
+  color: #052e12;
 }
 .preset[aria-pressed="true"] {
   background: var(--gold-gradient);
@@ -2112,9 +2115,9 @@ input[type="range"] {
 }
 .tab {
   min-height: var(--tap-min);
-  border: 1.5px solid var(--line);
-  background: var(--surface);
-  color: var(--ink-2);
+  border: 1.5px solid #22c55e;
+  background: #22c55e;
+  color: #052e12;
   border-radius: var(--radius-pill);
   padding: 8px 16px;
   font-weight: 700;
@@ -2124,8 +2127,8 @@ input[type="range"] {
     border-color var(--motion-base), box-shadow var(--motion-base);
 }
 .tab:hover {
-  color: var(--ink);
-  border-color: var(--line-gold);
+  color: #052e12;
+  border-color: #16a34a;
 }
 .tab[aria-selected="true"],
 .tab.active {
@@ -2135,36 +2138,15 @@ input[type="range"] {
   box-shadow: var(--shadow-gold);
 }
 
-/* Teleprompter only: unselected tabs and shot/camera buttons are green;
-   the selected one stays gold. Scoped to this page so other pages keep
-   their dark unselected tabs and buttons. */
-[data-page="teleprompter"] .tab {
-  background: #22c55e;
-  border-color: #22c55e;
-  color: #052e12;
+/* Teleprompter: all option buttons in a row share the width equally —
+   the four script tabs and each shot/camera/orientation row. */
+[data-page="teleprompter"] .tabs .tab {
+  flex: 1 1 0;
+  min-width: 0;
 }
-[data-page="teleprompter"] .tab:hover {
-  color: #052e12;
-  border-color: #16a34a;
-}
-[data-page="teleprompter"] .tab.active {
-  background: var(--gold-gradient);
-  border-color: var(--gold);
-  color: var(--on-gold);
-  box-shadow: var(--shadow-gold);
-}
-[data-page="teleprompter"] .fbtn {
-  background: #22c55e;
-  border-color: #22c55e;
-  color: #052e12;
-}
-[data-page="teleprompter"] .fbtn[aria-pressed="true"] {
-  background: var(--gold-gradient);
-  border-color: var(--gold);
-  color: #241a02;
-}
-[data-page="teleprompter"] .fbtn:disabled {
-  opacity: 0.55;
+[data-page="teleprompter"] .shot-row .fbtn {
+  flex: 1 1 0;
+  min-width: 0;
 }
 
 /* --- Progress bars (generic alias; .prog / .progress-row keep working) --- */

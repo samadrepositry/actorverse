@@ -51,7 +51,7 @@ export default async function RootLayout({
               >
                 WhatsApp
               </a>
-              <a className="btn btn-line" href="mailto:contactasrind@gmail.com">
+              <a className="btn btn-gold" href="mailto:contactasrind@gmail.com">
                 Email
               </a>
             </div>

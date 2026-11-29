@@ -2218,6 +2218,14 @@ footer,
   gap: 10px;
   justify-content: center;
   flex-wrap: wrap;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+}
+/* Footer buttons are always equal size — WhatsApp and Email share the row 50/50. */
+.footer-contact .btn {
+  flex: 1 1 0;
+  min-width: 0;
 }
 .btn-whatsapp {
   background: #25d366;

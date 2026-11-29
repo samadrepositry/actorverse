@@ -724,12 +724,13 @@ h2 {
   margin: 0 0 16px;
 }
 .step-strip span {
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: #f97316;
+  border: 1px solid #f97316;
   border-radius: 999px;
   padding: 8px 14px;
   font-size: 0.88rem;
-  color: var(--ink-2);
+  font-weight: 600;
+  color: #2b1402;
 }
 .step-strip b {
   display: inline-flex;
@@ -738,8 +739,8 @@ h2 {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--gold-gradient);
-  color: #241a02;
+  background: #241a02;
+  color: #fb923c;
   font-size: 0.8rem;
   margin-right: 6px;
 }

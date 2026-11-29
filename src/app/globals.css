@@ -192,7 +192,7 @@ button {
   border: 0;
   border-radius: 12px;
   background: transparent;
-  color: var(--ink-2);
+  color: var(--ink);
   font-size: 1.1rem;
 }
 @media (min-width: 900px) {
@@ -214,10 +214,10 @@ button {
   min-height: 46px;
   padding: 10px 12px;
   border-radius: 12px;
-  color: var(--ink-2);
+  color: var(--ink);
   text-decoration: none;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1.08rem;
   border: 1px solid transparent;
   transition: background 0.15s ease, color 0.15s ease;
 }
@@ -267,7 +267,7 @@ button {
   background: var(--surface);
   color: var(--ink);
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   text-decoration: none;
   cursor: pointer;
 }
@@ -2396,7 +2396,7 @@ footer,
   gap: 3px;
 }
 .sidebar-link {
-  min-height: 46px;
+  min-height: 50px;
   border-radius: var(--radius-md);
   font-weight: 600;
 }
@@ -2413,8 +2413,8 @@ footer,
   border: 1px solid transparent;
 }
 .sidebar-link .sidebar-icon svg {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
 }
 .sidebar-link:hover {
   background: var(--surface-2);

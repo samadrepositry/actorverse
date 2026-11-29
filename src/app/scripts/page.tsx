@@ -435,7 +435,7 @@ export default function ScriptsPage() {
                       <div className="rowbtns">
                         <button
                           type="button"
-                          className="btn btn-line"
+                          className="btn btn-green"
                           disabled={rowBusy === row.id}
                           onClick={() => void handleOpen(row)}
                         >
@@ -443,7 +443,7 @@ export default function ScriptsPage() {
                         </button>
                         <button
                           type="button"
-                          className="btn btn-line"
+                          className="btn btn-gold"
                           disabled={rowBusy === row.id}
                           onClick={() => void handleDownload(row)}
                         >
@@ -457,7 +457,7 @@ export default function ScriptsPage() {
                         </Link>
                         <button
                           type="button"
-                          className="btn btn-line"
+                          className="btn btn-green"
                           disabled={rowBusy === row.id}
                           onClick={() => {
                             setRenamingId(row.id);

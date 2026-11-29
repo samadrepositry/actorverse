@@ -360,6 +360,7 @@ export default function PlanDetailView({
                       Builds: {day.purpose}
                     </p>
                     <ul
+                      className="day-exercises"
                       style={{
                         margin: 0,
                         paddingLeft: 18,

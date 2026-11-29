@@ -605,6 +605,30 @@ h2 {
   box-shadow: 0 0 0 2px #f8f0da, 0 6px 18px rgba(0, 0, 0, 0.4);
 }
 
+/* Exercise cards: "Start with timer" cycles gold/green/orange down each
+   department list (1st gold, 2nd green, 3rd orange, then repeats). */
+[data-page="exercises"] .grid .card:nth-child(3n+1) .btn-primary {
+  background: var(--gold-gradient);
+  border-color: var(--gold);
+  color: #241a02;
+}
+[data-page="exercises"] .grid .card:nth-child(3n+2) .btn-primary {
+  background: #22c55e;
+  border-color: #22c55e;
+  color: #052e12;
+  box-shadow: none;
+}
+[data-page="exercises"] .grid .card:nth-child(3n+3) .btn-primary {
+  background: #f97316;
+  border-color: #f97316;
+  color: #2b1402;
+  box-shadow: none;
+}
+[data-page="exercises"] .grid .card:nth-child(3n+2) .btn-primary:hover:not(:disabled),
+[data-page="exercises"] .grid .card:nth-child(3n+3) .btn-primary:hover:not(:disabled) {
+  box-shadow: none;
+}
+
 /* Teleprompter script-source tabs */
 .source-tabs {
   display: grid;

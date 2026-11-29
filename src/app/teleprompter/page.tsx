@@ -76,6 +76,11 @@ function TeleprompterPageInner() {
   const [useOwn, setUseOwn] = useState(false);
   const [speed, setSpeed] = useState(40); // pixels per second, 10-120
   const [fontSize, setFontSize] = useState(28);
+  // "Eyes on camera": when ON, the script also shows as a band at the
+  // TOP of the video preview, right under the front camera — so the
+  // reader's eyes stay on the lens instead of dropping to the script
+  // box below the preview. Default ON; UI only, never in the take.
+  const [eyesOnCamera, setEyesOnCamera] = useState(true);
   const [picture, setPicture] = useState<string | null>(null);
   const [title, setTitle] = useState(MONOLOGUES[0].title);
   const [saving, setSaving] = useState(false);
@@ -106,6 +111,10 @@ function TeleprompterPageInner() {
   const [scanNotice, setScanNotice] = useState(false);
 
   const scriptRef = useRef<HTMLDivElement | null>(null);
+  // Reading overlay inside the video preview: same text, scrolled in
+  // sync with the main script box (by scroll fraction — the two boxes
+  // use different font sizes, so raw pixels would drift apart).
+  const overlayRef = useRef<HTMLDivElement | null>(null);
   const speedRef = useRef(speed);
   speedRef.current = speed;
   // Cleaned photo (grayscale, contrast-stretched) ready for either scan
@@ -177,7 +186,8 @@ function TeleprompterPageInner() {
     }
   }, [searchParams]);
 
-  // Scroll the script while recording, at the chosen speed.
+  // Scroll the script while recording, at the chosen speed. The
+  // preview overlay scrolls with it, by scroll fraction.
   useEffect(() => {
     if (!recording) return;
     let raf = 0;
@@ -186,7 +196,15 @@ function TeleprompterPageInner() {
       const dt = (now - last) / 1000;
       last = now;
       const el = scriptRef.current;
-      if (el) el.scrollTop += speedRef.current * dt;
+      if (el) {
+        el.scrollTop += speedRef.current * dt;
+        const ov = overlayRef.current;
+        if (ov && el.scrollHeight > el.clientHeight) {
+          const frac = el.scrollTop / (el.scrollHeight - el.clientHeight);
+          ov.scrollTop =
+            frac * Math.max(0, ov.scrollHeight - ov.clientHeight);
+        }
+      }
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -207,6 +225,7 @@ function TeleprompterPageInner() {
   // Reset the script scroll when the script changes.
   useEffect(() => {
     if (scriptRef.current) scriptRef.current.scrollTop = 0;
+    if (overlayRef.current) overlayRef.current.scrollTop = 0;
   }, [monologueId, useOwn, source]);
 
   function pickMonologue(id: string, mTitle: string) {
@@ -1095,6 +1114,20 @@ function TeleprompterPageInner() {
           )}
           {cameraOn && (
             <>
+              {eyesOnCamera && script.trim() && (
+                <div className="eyes-overlay" aria-hidden="true">
+                  <div
+                    ref={overlayRef}
+                    className="eyes-overlay-scroll"
+                    style={{ fontSize: `${fontSize}px` }}
+                  >
+                    {script}
+                  </div>
+                  <div className="eyes-reading-line">
+                    <span>READ HERE</span>
+                  </div>
+                </div>
+              )}
               <div className="guide-line" style={{ top: "8%" }}>
                 <span>HEAD</span>
               </div>
@@ -1195,6 +1228,22 @@ function TeleprompterPageInner() {
           >
             A+ Bigger text
           </button>
+        </div>
+        <div className="eyes-toggle-row">
+          <button
+            type="button"
+            className={"eyes-toggle" + (eyesOnCamera ? " on" : "")}
+            aria-pressed={eyesOnCamera}
+            onClick={() => setEyesOnCamera((v) => !v)}
+          >
+            <span className="eyes-toggle-knob" aria-hidden="true" />
+            Eyes on camera
+          </button>
+          <span className="sub">
+            {eyesOnCamera
+              ? "On — the script also shows at the top of the camera preview, right under the front camera. Read that line and your eyes stay on the lens."
+              : "Off — the script only shows in the box below the preview."}
+          </span>
         </div>
         <div
           ref={scriptRef}

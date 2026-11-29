@@ -401,7 +401,7 @@ export default function PlanDetailView({
         <div className="rowbtns">
           <button
             type="button"
-            className="btn btn-line"
+            className="btn btn-orange"
             disabled={busy}
             onClick={() => void handleLeave()}
           >

@@ -473,6 +473,10 @@ button {
   background: var(--red);
   color: #fff;
 }
+.btn-orange {
+  background: #f97316;
+  color: #2b1402;
+}
 .btn-green {
   background: #22c55e;
   color: #052e12;

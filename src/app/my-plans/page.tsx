@@ -191,7 +191,7 @@ export default function MyPlansPage() {
                   </Link>
                   <button
                     type="button"
-                    className="btn btn-line"
+                    className="btn btn-orange"
                     disabled={busyId === row.id}
                     onClick={(e) => {
                       e.stopPropagation();

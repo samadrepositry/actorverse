@@ -2138,15 +2138,23 @@ input[type="range"] {
   box-shadow: var(--shadow-gold);
 }
 
-/* Teleprompter: all option buttons in a row share the width equally —
-   the four script tabs and each shot/camera/orientation row. */
-[data-page="teleprompter"] .tabs .tab {
-  flex: 1 1 0;
-  min-width: 0;
+/* Teleprompter: option buttons share the row equally in a grid — 2×2 tabs
+   on phones (4 across on wide screens) and equal shot/camera buttons.
+   Grid (not flex:1) so a long word like "Monologues" never gets squeezed
+   and cut off the edge of its button. */
+[data-page="teleprompter"] .tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
 }
-[data-page="teleprompter"] .shot-row .fbtn {
-  flex: 1 1 0;
-  min-width: 0;
+@media (min-width: 700px) {
+  [data-page="teleprompter"] .tabs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+[data-page="teleprompter"] .shot-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
 }
 
 /* --- Progress bars (generic alias; .prog / .progress-row keep working) --- */

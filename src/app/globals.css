@@ -587,19 +587,24 @@ h2 {
   opacity: 0.55;
 }
 
-/* Exercise Library department filters alternate gold/green by position
-   (All gold, Voice green, Body gold, …). The selected one keeps its
-   position colour and gets a bright ring instead, so the pattern never
-   breaks when you tap a filter. */
-[data-page="exercises"] .filters .fbtn:nth-child(odd) {
+/* Exercise Library department filters cycle gold/green/orange by position
+   (All gold, Voice green, Body orange, Emotion gold, …). The selected one
+   keeps its position colour and gets a bright ring instead, so the pattern
+   never breaks when you tap a filter. */
+[data-page="exercises"] .filters .fbtn:nth-child(3n+1) {
   background: var(--gold-gradient);
   border-color: var(--gold);
   color: #241a02;
 }
-[data-page="exercises"] .filters .fbtn:nth-child(even) {
+[data-page="exercises"] .filters .fbtn:nth-child(3n+2) {
   background: #22c55e;
   border-color: #22c55e;
   color: #052e12;
+}
+[data-page="exercises"] .filters .fbtn:nth-child(3n+3) {
+  background: #f97316;
+  border-color: #f97316;
+  color: #2b1402;
 }
 [data-page="exercises"] .filters .fbtn[aria-pressed="true"] {
   box-shadow: 0 0 0 2px #f8f0da, 0 6px 18px rgba(0, 0, 0, 0.4);
